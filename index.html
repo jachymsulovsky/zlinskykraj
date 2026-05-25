@@ -1,0 +1,410 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Zlínský kraj - Prezentace</title>
+    <style>
+        :root {
+            --primary: #df583a; /* Baťovská cihlová */
+            --bg-light: #f9f6f0; /* Krémový podklad */
+            --dark: #2b2b2b;
+            --white: #ffffff;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background-color: #1e1e1e;
+            color: var(--dark);
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            overflow: hidden;
+        }
+
+        /* Kontejner pro prezentaci */
+        .presentation-container {
+            position: relative;
+            width: 900px;
+            height: 550px;
+            background: var(--bg-light);
+            border-radius: 12px;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.5);
+            overflow: hidden;
+        }
+
+        /* Snímky a plynulé přechody */
+        .slide {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            padding: 50px;
+            display: flex;
+            flex-direction: column;
+            opacity: 0;
+            transform: scale(0.98);
+            transition: opacity 0.6s ease-in-out, transform 0.6s ease-in-out;
+            pointer-events: none;
+            background: var(--bg-light);
+        }
+
+        .slide.active {
+            opacity: 1;
+            transform: scale(1);
+            pointer-events: auto;
+            z-index: 10;
+        }
+
+        /* Typografie */
+        h1 {
+            font-size: 3.5rem;
+            color: var(--primary);
+            margin-bottom: 10px;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+        }
+
+        h2 {
+            font-size: 2.2rem;
+            color: var(--primary);
+            margin-bottom: 25px;
+            border-bottom: 3px solid var(--primary);
+            padding-bottom: 10px;
+            display: inline-block;
+        }
+
+        p, li {
+            font-size: 1.1rem;
+            line-height: 1.6;
+            color: #444;
+        }
+
+        ul {
+            margin-left: 25px;
+            margin-top: 10px;
+        }
+
+        li {
+            margin-bottom: 12px;
+        }
+
+        .highlight {
+            font-weight: bold;
+            color: var(--primary);
+        }
+
+        /* Úvodní stránka specifický design */
+        .title-slide {
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            background: linear-gradient(135deg, #f9f6f0 0%, #eddcc9 100%);
+        }
+
+        .title-slide h1 {
+            font-size: 4.5rem;
+            margin-bottom: 20px;
+        }
+
+        .author {
+            font-size: 1.4rem;
+            color: #666;
+            margin-top: 20px;
+            font-weight: 500;
+        }
+
+        /* Stylování tabulky návštěvnosti */
+        .stats-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 15px;
+            background: var(--white);
+            border-radius: 6px;
+            overflow: hidden;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.05);
+        }
+
+        .stats-table th {
+            background-color: var(--primary);
+            color: var(--white);
+            text-align: left;
+            padding: 12px 15px;
+            font-weight: 600;
+        }
+
+        .stats-table td {
+            padding: 12px 15px;
+            border-bottom: 1px solid #ddd;
+        }
+
+        .stats-table tr:nth-child(even) {
+            background-color: #f2ede4;
+        }
+
+        /* Ovládací panel */
+        .controls {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+            margin-top: 25px;
+            background: rgba(255, 255, 255, 0.1);
+            padding: 10px 25px;
+            border-radius: 30px;
+            backdrop-filter: blur(10px);
+        }
+
+        .btn {
+            background: var(--primary);
+            color: white;
+            border: none;
+            padding: 8px 18px;
+            font-size: 1rem;
+            border-radius: 20px;
+            cursor: pointer;
+            transition: background 0.2s;
+            font-weight: bold;
+        }
+
+        .btn:hover {
+            background: #b83f25;
+        }
+
+        .slide-number {
+            color: white;
+            font-size: 1.1rem;
+            font-weight: 500;
+            min-width: 60px;
+            text-align: center;
+        }
+
+        .instructions {
+            color: #888;
+            font-size: 0.85rem;
+            margin-top: 10px;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="presentation-container">
+
+        <!-- Slide 1: Úvod -->
+        <div class="slide active title-slide">
+            <h1>Zlínský kraj</h1>
+            <div class="author">Jáchym Sulovský, P2D</div>
+        </div>
+
+        <!-- Slide 2: Geografie -->
+        <div class="slide">
+            <h2>Geografie a poloha</h2>
+            <p>Zlínský kraj se nachází na **východě České republiky** na hranicích se Slovenskem.</p>
+            <ul>
+                <li><span class="highlight">Krajské město:</span> Zlín</li>
+                <li><span class="highlight">Sousední kraje:</span> Jihomoravský, Olomoucký, Moravskoslezský</li>
+                <li><span class="highlight">Povrch:</span> Převážně hornatý – nachází se zde Beskydy, Bílé Karpaty a Javorníky.</li>
+                <li><span class="highlight">Významné řeky:</span> Morava a Dřevnice.</li>
+            </ul>
+        </div>
+
+        <!-- Slide 3: Historie a Tomáš Baťa -->
+        <div class="slide">
+            <h2>Fenomén Baťa a historie</h2>
+            <p>Největší rozkvět kraj a zejména město Zlín zažily v první polovině 20. století díky obuvnickému impériu **Tomáše Bati**.</p>
+            <ul>
+                <li>Zlín byl přebudován na moderní **funkcionalistické město** plné typických červených cihlových domků a továrních budov.</li>
+                <li>Baťa zavedl unikátní systém řízení, vybudoval infrastrukturu, školství i kulturu (filmové ateliéry Kudlov).</li>
+                <li>Kraj kombinuje 4 historické regiony: Valašsko, Slovácko, Hanou a Luhačovické Zálesí.</li>
+            </ul>
+        </div>
+
+        <!-- Slide 4: Nejnavštěvovanější místa -->
+        <div class="slide">
+            <h2>Cestovní ruch a atraktivity</h2>
+            <p>Kraj nabízí unikátní kombinaci zvířat, architektury, lázeňství a přírody.</p>
+            <table class="stats-table">
+                <thead>
+                    <tr>
+                        <th>Turistický cíl / Atrakce</th>
+                        <th>Charakteristika</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td><strong>Zoo Lešná</strong></td>
+                        <td>2. nejnavštěvovanější ZOO v ČR, unikátní bioparky a zámek.</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Lázně Luhačovice</strong></td>
+                        <td>Největší moravské lázně s architekturou Dušana Jurkoviče.</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Baťův kanál</strong></td>
+                        <td>Historická vodní cesta ideální pro plavby a cykloturistiku.</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Pustevny a Radhošť</strong></td>
+                        <td>Ikonické dřevěné stavby a socha pohanského boha Radegasta.</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+
+        <!-- Slide 5: Hospodářství a průmysl -->
+        <div class="slide">
+            <h2>Hospodářství kraje</h2>
+            <p>I když je kraj spojován s přírodou a tradicemi, hraje velmi důležitou roli v průmyslu ČR.</p>
+            <ul>
+                <li><span class="highlight">Tradiční odvětví:</span> Gumárenský průmysl (Barum Continental v Otrokovicích), plastikářský a strojírenský průmysl.</li>
+                <li><span class="highlight">Zbrojovka:</span> Česká zbrojovka v Uherském Brodě.</li>
+                <li><span class="highlight">Obuvnictví:</span> Dnes již v menším měřítku, ale tradice stále drží výzkumné instituce.</li>
+            </ul>
+        </div>
+
+        <!-- Slide 6: Kultura a tradice -->
+        <div class="slide">
+            <h2>Kultura, tradice a folklór</h2>
+            <p>Zlínský kraj je jedním z nejživějších center lidových tradic v celé České republice.</p>
+            <ul>
+                <li><span class="highlight">Slovácko a Valašsko:</span> Oblasti známé udržováním krojů, lidových písní a tanců.</li>
+                <li><span class="highlight">Jízda králů:</span> Vlčnov (zapsáno na seznamu dědictví UNESCO).</li>
+                <li><span class="highlight">Valašské muzeum v přírodě:</span> Rožnov pod Radhoštěm – nejstarší a největší skanzen ve střední Evropě.</li>
+                <li><span class="highlight">Slivovice:</span> Gastronomický symbol regionu, spojený s vizovickou palírnou Rudolf Jelínek.</li>
+            </ul>
+        </div>
+
+        <!-- Slide 7: Významné osobnosti -->
+        <div class="slide">
+            <h2>Významné osobnosti kraje</h2>
+            <p>Region dal světu celou řadu světoznámých jmen z různých oborů:</p>
+            <ul>
+                <li><span class="highlight">Tomáš Baťa & Jan Antonín Baťa:</span> Zakladatelé moderního Zlína a obuvnického koncernu.</li>
+                <li><span class="highlight">Jan Amos Komenský:</span> „Učitel národů“, žil a studoval v Uherském Brodě a na Strážnici.</li>
+                <li><span class="highlight">Emil Zátopek:</span> Legendární čtyřnásobný olympijský vítěz v běhu (narozen v Kopřivnici, spjat s regionem).</li>
+                <li><span class="highlight">Karel Zeman:</span> Světový režisér a průkopník trikového filmu (působil ve zlínských ateliérech).</li>
+            </ul>
+        </div>
+
+        <!-- Slide 8: Sport - Berani Zlín -->
+        <div class="slide">
+            <h2>Sport a hokejoví Berani</h2>
+            <p>Kraj žije sportem, nejpopulárnějším klubem jsou hokejoví **Berani Zlín** hrající na Zimním stadionu Luďka Čajky (kapacita 7 000 diváků).</p>
+            <table class="stats-table">
+                <thead>
+                    <tr>
+                        <th>Soutěž / Fáze</th>
+                        <th>Obvyklá návštěvnost</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td><strong>Základní část (1. liga)</strong></td>
+                        <td>2 000 – 3 000 diváků (podle atraktivity soupeře)</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Play-off první ligy</strong></td>
+                        <td>3 500 – 5 500 diváků (klíčové bitvy a finále)</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Historická éra v Extralize</strong></td>
+                        <td>4 000 – 5 000 diváků (při finále 2014 vyprodáno)</td>
+                    </tr>
+                </tbody>
+            </table>
+            <p style="margin-top: 10px; font-size: 0.95rem; italic; color: #666;">Další významný sport: **Barum Czech Rally Zlín** – největší motoristický podnik v ČR zařazený do mistrovství Evropy.</p>
+        </div>
+
+        <!-- Slide 9: Zajímavosti a unikáty -->
+        <div class="slide">
+            <h2>Zajímavosti a nej...</h2>
+            <ul>
+                <li><span class="highlight">Baťův mrakodrap (Jednadvacítka):</span> Ve své době 2. nejvyšší budova Evropy (77,5 m). Obsahuje unikátní **pojízdnou kancelář šéfa firmy ve výtahu** s tekoucí vodou a klimatizací.</li>
+                <li><span class="highlight">Zlínský filmový festival:</span> Nejstarší a největší filmový festival pro děti a mládež na světě.</li>
+                <li><span class="highlight">Příroda:</span> Chráněné krajinné oblasti pokrývají 30 % celého území kraje, což svědčí o mimořádně čistém prostředí.</li>
+            </ul>
+        </div>
+
+        <!-- Slide 10: Závěr a Zdroje -->
+        <div class="slide">
+            <h2>Zdroje</h2>
+            <p>Děkuji za pozornost.</p>
+            <div style="margin-top: 30px;">
+                <p style="font-weight: bold; margin-bottom: 10px;">Použité podklady:</p>
+                <ul>
+                    <li>Český statistický úřad (ČSÚ) – ročenky Zlínského kraje</li>
+                    <li>Hokej.cz – oficiální statistiky návštěvnosti a zápasů</li>
+                    <li>Oficiální turistický portál Zlínského kraje (ZlinTerm)</li>
+                    <li>Archiv a informační server Statutárního města Zlína</li>
+                    <li>CzechTourism – statistiky návštěvnosti turistických cílů v ČR</li>
+                </ul>
+            </div>
+        </div>
+
+    </div>
+
+    <!-- Ovládací panel pod prezentací -->
+    <div class="controls">
+        <button class="btn" id="prevBtn">Předchozí</button>
+        <div class="slide-number" id="slideNum">1 / 10</div>
+        <button class="btn" id="nextBtn">Další</button>
+    </div>
+
+    <div class="instructions">Tip: Můžeš ovládat také šipkami na klávesnici (← / →) nebo mezerníkem.</div>
+
+    <script>
+        const slides = document.querySelectorAll('.slide');
+        const prevBtn = document.getElementById('prevBtn');
+        const nextBtn = document.getElementById('nextBtn');
+        const slideNum = document.getElementById('slideNum');
+        let currentSlide = 0;
+
+        function updateSlides() {
+            slides.forEach((slide, index) => {
+                if (index === currentSlide) {
+                    slide.classList.add('active');
+                } else {
+                    slide.classList.remove('active');
+                }
+            });
+            slideNum.textContent = `${currentSlide + 1} / ${slides.length}`;
+        }
+
+        function nextSlide() {
+            if (currentSlide < slides.length - 1) {
+                currentSlide++;
+                updateSlides();
+            }
+        }
+
+        function prevSlide() {
+            if (currentSlide > 0) {
+                currentSlide--;
+                updateSlides();
+            }
+        }
+
+        // Ovládání tlačítky
+        nextBtn.addEventListener('click', nextSlide);
+        prevBtn.addEventListener('click', prevSlide);
+
+        // Ovládání klávesnicí
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'ArrowRight' || e.key === ' ') {
+                e.preventDefault(); // Zabrání scrollování stránky při stisku mezerníku
+                nextSlide();
+            } else if (e.key === 'ArrowLeft') {
+                prevSlide();
+            }
+        });
+    </script>
+</body>
+</html>
